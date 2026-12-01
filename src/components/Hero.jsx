@@ -46,10 +46,6 @@ export default function Hero() {
       </div>
 
       <a className="scroll" href="#story">Scroll to drive ↓</a>
-      <div className="lane" aria-hidden="true">
-        <svg className="c" viewBox="-10 -20 20 40"><use href="#car" /></svg>
-        <svg className="c two" viewBox="-10 -20 20 40"><use href="#car" /></svg>
-      </div>
     </section>
   );
 }

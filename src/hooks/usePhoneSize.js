@@ -5,7 +5,9 @@ function measure() {
   const vh = window.innerHeight;
   const vw = window.innerWidth;
   const mobile = vw <= 860;
-  const ph = mobile ? Math.min(vh * 0.52, vw * 1.9 * 0.8, 520) : Math.min(vh * 0.8, 740);
+  const ph = mobile
+    ? Math.max(260, Math.min(vh * (vh < 700 ? 0.44 : 0.54), ((vw - 40) * 844) / 390, 560))
+    : Math.min(vh * 0.8, 740);
   const scale = (ph - 2 * ph * 0.012) / 844;
   return { ph, scale };
 }
