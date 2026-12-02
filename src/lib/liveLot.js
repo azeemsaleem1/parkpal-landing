@@ -1,19 +1,13 @@
 import { svgEl, prefersReducedMotion } from './svg.js';
 
-/*
- * The hero's live parking lot: a 3200x1500 SVG of 4 rows x 28 bays, tilted in 3D by CSS.
- * Cars randomly arrive (gliding in with a green halo) and leave (their bay flashes green).
- * The lot drifts slowly and follows the pointer on desktop.
- *
- * Imperative on purpose: ~110 bays plus moving cars animate every frame, which is cheaper to
- * drive directly than through React renders. Returns a cleanup function.
- */
+// Imperative on purpose: ~110 bays plus moving cars animate every frame, which is cheaper
+// to drive directly than through React renders.
+
 const COLS = 28, PX = 110, X0 = 60, BW = 100, BH = 190, AISLE = [380, 1040];
 const ROWS = [{ y: 100, a: 0, dir: 1 }, { y: 470, a: 0, dir: -1 }, { y: 760, a: 1, dir: 1 }, { y: 1130, a: 1, dir: -1 }];
 const TONES = ['#3A3F49', '#464C58', '#2E323A', '#515764', '#363A43', '#5B616E', '#2A2D34', '#434955'];
 const tone = () => TONES[(Math.random() * TONES.length) | 0];
 
-/* Smooth a polyline with quadratic corners, sampled for arc-length lookup. */
 function rounded(pts, r) {
   const out = [pts[0]];
   for (let i = 1; i < pts.length - 1; i++) {
@@ -51,7 +45,6 @@ export function createLiveLot({ hero, lot, svg, onCount }) {
   const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; };
   let alive = true;
 
-  /* build the lot */
   svg.setAttribute('width', '3200');
   svg.setAttribute('height', '1500');
   svgEl('rect', { x: 0, y: 0, width: 3200, height: 1500, fill: '#0E0F12' }, svg);
@@ -87,7 +80,6 @@ export function createLiveLot({ hero, lot, svg, onCount }) {
   const report = () => onCount(freeCount());
   report();
 
-  /* cars arriving and leaving */
   const movers = [];
   function spawn(b, kind) {
     b.busy = true;
@@ -156,7 +148,6 @@ export function createLiveLot({ hero, lot, svg, onCount }) {
   }, { threshold: 0 });
   io.observe(hero);
 
-  /* sizing */
   function size() {
     const w = window.innerWidth, m = w <= 860;
     lot.style.setProperty('--lsc', m ? Math.max(0.6, w / 720) : Math.max(0.62, Math.min(1.02, w / 1500)));
@@ -165,7 +156,6 @@ export function createLiveLot({ hero, lot, svg, onCount }) {
   window.addEventListener('resize', size);
   size();
 
-  /* pointer parallax + slow drift */
   let tx = 0, ty = 0, cx = 0, cy = 0, run = false, driftId = 0;
   function par() {
     cx += (tx - cx) * 0.06;

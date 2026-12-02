@@ -1,6 +1,5 @@
 import { svgEl, prefersReducedMotion } from './svg.js';
 
-/* 5x7 glyphs for the dot-matrix parking sign. */
 const GLYPHS = {
   A: '01110 10001 10001 11111 10001 10001 10001', B: '11110 10001 10001 11110 10001 10001 11110',
   C: '01110 10001 10000 10000 10000 10001 01110', D: '11110 10001 10001 10001 10001 10001 11110',
@@ -20,10 +19,6 @@ const GLYPHS = {
 };
 const G = Object.fromEntries(Object.entries(GLYPHS).map(([k, v]) => [k, v.split(' ')]));
 
-/**
- * Fill `svg` with a grid of dots wide enough for `cap` characters and return a setter
- * that lights the dots for a (centred) string. Changed dots flip with a small random delay.
- */
 export function createMatrix(svg, cap, pitch = 10) {
   const reduce = prefersReducedMotion();
   const cols = cap * 6 - 1, rows = 7, dots = [];

@@ -1,4 +1,3 @@
-// Shared SVG symbols: the car icon and the ParkPal logo mark, referenced via <use href="#...">.
 export default function SvgDefs() {
   return (
     <svg className="sr-defs" width="0" height="0" aria-hidden="true">
@@ -8,7 +7,6 @@ export default function SvgDefs() {
           <rect x="-5" y="-8" width="10" height="9" rx="2.2" fill="#16181D" />
           <rect x="-5" y="6" width="10" height="5" rx="1.6" fill="#16181D" />
         </symbol>
-        {/* Detailed top-down car used in the hero lot and the manifesto lanes. */}
         <symbol id="tc" viewBox="-30 -60 60 120">
           <rect x="-26" y="-54" width="52" height="108" rx="18" fill="currentColor" />
           <path d="M-20 -26 Q0 -35 20 -26 L17 -8 Q0 -13 -17 -8Z" fill="#0A0B0D" />

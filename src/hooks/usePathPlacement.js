@@ -1,9 +1,5 @@
 import { useLayoutEffect, useState } from 'react';
 
-/**
- * Returns an SVG transform that places an element at fraction `u` along the path in `pathRef`,
- * rotated to face the direction of travel.
- */
 export function usePathPlacement(pathRef, u) {
   const [transform, setTransform] = useState('');
 

@@ -16,7 +16,6 @@ function Car({ carRef }) {
   );
 }
 
-/** Big drifting words with cars driving between rows; both speed up while you scroll. */
 export default function Manifesto() {
   const secRef = useRef(null);
   const rowRefs = useRef([]);

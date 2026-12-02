@@ -12,20 +12,18 @@ const SCREENS = [
   { Comp: FindScreen },
   { Comp: ChooseScreen },
   { Comp: GoScreen },
-  { Comp: SeeScreen, dark: true },
+  { Comp: SeeScreen },
   { Comp: ParkScreen },
 ];
 const N = CHAPTERS.length;
 const pad = (n) => String(n).padStart(2, '0');
 const ease = (x) => 1 - Math.pow(1 - x, 3);
-/** Progress of slide `i`'s phone animation: done for earlier slides, untouched for later ones. */
 const progressOf = ({ ch, lp }, i) => (ch > i ? 1 : ch < i ? 0 : lp);
 const isMobile = () => window.matchMedia('(max-width: 860px)').matches;
-const AUTO_ADVANCE_MS = 1500; // pause on a finished step before moving on
+const AUTO_ADVANCE_MS = 1500;
 const PEEK_DELAY_MS = 700;
 const PEEK_MS = 1100;
 
-/** "How it works": a sideways slider; each slide's phone plays its step when it becomes active. */
 export default function Story() {
   const { ph, scale } = usePhoneSize();
   const [prog, setProg] = useState({ ch: 0, lp: 1 });
@@ -37,8 +35,8 @@ export default function Story() {
   const curRef = useRef(0);
   const visibleRef = useRef(false);
   const rafRef = useRef(0);
-  const autoRef = useRef(0);         // pending auto-advance timer
-  const userRef = useRef(false);     // true once the visitor swipes, taps or clicks
+  const autoRef = useRef(0);
+  const userRef = useRef(false);
   const peekedRef = useRef(false);
   const [peek, setPeek] = useState(false);
 
@@ -48,7 +46,6 @@ export default function Story() {
     track.scrollTo({ left: i * track.clientWidth, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }, []);
 
-  // The visitor has taken over: stop auto-advancing and drop the swipe hint.
   const markUser = useCallback(() => {
     if (userRef.current) return;
     userRef.current = true;
@@ -56,7 +53,6 @@ export default function Story() {
     setHintOff(true);
   }, []);
 
-  // On phones, move on to the next step by itself until the visitor interacts.
   const scheduleAuto = useCallback((i) => {
     clearTimeout(autoRef.current);
     if (userRef.current || i >= N - 1 || !isMobile() || prefersReducedMotion()) return;
@@ -87,17 +83,14 @@ export default function Story() {
     else setProg({ ch: i, lp: 1 });
   }, [play]);
 
-  /** Arrow/rail/tap handlers: user-driven navigation. */
   const userGo = (i) => { markUser(); go(i); };
 
-  // Tapping the right half of the phone goes forward, the left half goes back (phones only).
   const onPhoneTap = (e) => {
     if (!isMobile()) return;
     const r = e.currentTarget.getBoundingClientRect();
     userGo(curRef.current + (e.clientX - r.left > r.width / 2 ? 1 : -1));
   };
 
-  // Parallax: each slide gets its offset from centre (--o) and distance (--a) as CSS variables.
   const parallax = useCallback(() => {
     const track = trackRef.current;
     const w = track.clientWidth || 1, sl = track.scrollLeft;
@@ -110,7 +103,6 @@ export default function Story() {
     worldRef.current.style.setProperty('--sx', sl.toFixed(1));
   }, []);
 
-  // Scroll, keyboard and mouse-drag handling on the track.
   useEffect(() => {
     const track = trackRef.current;
     let ticking = false, drag = null;
@@ -129,7 +121,7 @@ export default function Story() {
       else if (e.key === 'ArrowLeft') { e.preventDefault(); markUser(); go(curRef.current - 1); }
     };
     const onDown = (e) => {
-      markUser(); // any touch or click on the slider means the visitor is in control
+      markUser();
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       drag = { x: e.clientX, l: track.scrollLeft };
       track.classList.add('drag');
@@ -162,15 +154,12 @@ export default function Story() {
     };
   }, [activate, go, parallax, markUser]);
 
-  // Keep the current slide in place when the window (and phone size) changes.
   useEffect(() => {
     const track = trackRef.current;
     track.scrollLeft = curRef.current * track.clientWidth;
     parallax();
   }, [ph, parallax]);
 
-  // Play the active step when the slider comes on screen; pause when it leaves.
-  // The first time it appears on a phone, the slides "peek" left to show there is more.
   useEffect(() => {
     if (!('IntersectionObserver' in window)) { visibleRef.current = true; return; }
     const timers = [];

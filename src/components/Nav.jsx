@@ -3,7 +3,6 @@ import { useEffect, useState } from 'react';
 export default function Nav() {
   const [light, setLight] = useState(false);
 
-  // Switch to dark text once the light finale section reaches the top of the screen.
   useEffect(() => {
     const target = document.getElementById('get');
     if (!target || !('IntersectionObserver' in window)) return;
@@ -21,6 +20,7 @@ export default function Nav() {
       <nav className="links" aria-label="Sections">
         <a href="#sign">Live sign</a>
         <a href="#story">How it works</a>
+        <a href="#owners">For lot owners</a>
       </nav>
       <a className="btn" href="#get">Get the app</a>
     </header>

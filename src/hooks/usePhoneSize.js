@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 
-/** Phone frame height (px) for the story slider, and the scale that fits a 390x844 screen inside it. */
 function measure() {
   const vh = window.innerHeight;
   const vw = window.innerWidth;

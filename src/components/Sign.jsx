@@ -3,20 +3,19 @@ import { createMatrix } from '../lib/dotMatrix.js';
 import { prefersReducedMotion } from '../lib/svg.js';
 
 const INITIAL_LOTS = [
-  { sign: 'GRAND AVE GARAGE', name: 'Grand Ave Garage', meta: '0.2 mi · Covered', v: 14 },
-  { sign: 'OHIO ST LOT', name: 'Ohio St Lot', meta: '0.4 mi · Open air', v: 3 },
-  { sign: 'WABASH DECK', name: 'Wabash Deck', meta: '0.6 mi · Covered', v: 0 },
+  { sign: 'NORTH LOT', name: 'North Lot', meta: '0.2 mi · Covered', v: 14 },
+  { sign: 'EAST LOT', name: 'East Lot', meta: '0.4 mi · Open air', v: 3 },
+  { sign: 'SOUTH DECK', name: 'South Deck', meta: '0.6 mi · Covered', v: 0 },
 ];
-const CYCLE_MS = 5200;    // auto-advance to the next lot
+const CYCLE_MS = 5200;
 const HOLD_MS = 14000;    // pause auto-advance after the user picks a lot
 
 const fmt = (v) => (v <= 0 ? 'FULL' : String(v).padStart(3, '0'));
 
-/** One random live change: a space opens or fills somewhere. */
 function nextValue(lot) {
   const r = Math.random();
   if (lot.v === 0) return r < 0.4 ? 1 : 0;
-  if (lot.v === 1 && lot.name === 'Wabash Deck' && r < 0.5) return 0;
+  if (lot.v === 1 && lot.name === 'South Deck' && r < 0.5) return 0;
   const step = (Math.random() < 0.5 ? -1 : 1) * (1 + (Math.random() < 0.3 ? 1 : 0));
   return Math.max(1, Math.min(29, lot.v + step));
 }
@@ -24,7 +23,6 @@ function nextValue(lot) {
 export default function Sign() {
   const [lots, setLots] = useState(INITIAL_LOTS);
   const [cur, setCur] = useState(0);
-  const [age, setAge] = useState(0);
   const nameRef = useRef(null);
   const numRef = useRef(null);
   const sectionRef = useRef(null);
@@ -42,10 +40,8 @@ export default function Sign() {
   useEffect(() => { matrix.current.name(lots[cur].sign); }, [cur]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     matrix.current.num(fmt(value));
-    setAge(0);
   }, [cur, value]);
 
-  // Live updates, the "updated Ns ago" counter and auto-cycling start once the sign is on screen.
   useEffect(() => {
     const reduce = prefersReducedMotion();
     let visible = false, started = false, raf = 0, t0 = 0;
@@ -61,10 +57,6 @@ export default function Sign() {
         return prev.map((l, k) => (k === i ? { ...l, v } : l));
       });
       timers.push(setTimeout(tickLive, 2600 + Math.random() * 2600));
-    };
-    const tickAge = () => {
-      setAge((a) => a + 1);
-      timers.push(setTimeout(tickAge, 1000));
     };
     const cycle = (now) => {
       if (visible && !reduce) {
@@ -83,7 +75,6 @@ export default function Sign() {
         started = true;
         t0 = performance.now();
         timers.push(setTimeout(tickLive, 2500));
-        tickAge();
         raf = requestAnimationFrame(cycle);
       }
     }, { threshold: 0.25 });
@@ -107,15 +98,15 @@ export default function Sign() {
         Read the sign <em>before</em> you get there.
       </h2>
       <div className="sign-grid">
-        <div className={`board rv${value <= 0 ? ' full' : ''}`} role="img" aria-label="A live parking sign showing free spaces">
+        <div className={`board rv${value <= 0 ? ' full' : ''}`} role="img" aria-label="An example parking sign showing free spaces">
           <div className="board-top">
             <svg ref={nameRef} className="mx name" aria-hidden="true" />
-            <span className="live"><i />Live</span>
+            <span className="live"><i />Demo</span>
           </div>
           <svg ref={numRef} className="mx num" aria-hidden="true" />
           <div className="board-foot">
-            <span>Spaces free right now</span>
-            <span>{age < 2 ? 'Updated just now' : `Updated ${age}s ago`}</span>
+            <span>Spaces free</span>
+            <span>Example data</span>
           </div>
         </div>
         <div>

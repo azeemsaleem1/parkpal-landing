@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 
-/** Fades `.rv` elements in as they scroll into view. */
 export function useReveal() {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll('.rv'));

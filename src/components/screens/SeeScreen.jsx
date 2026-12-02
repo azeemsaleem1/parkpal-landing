@@ -1,55 +1,56 @@
-// [x, y, width, height, free]
+// [x, y, width, height, state] — state: 'free', 'taken' or 'acc' (accessible, free).
 const SLOTS = [
-  [24, 560, 86, 150, true], [118, 560, 86, 150, false], [212, 560, 86, 150, false], [306, 560, 80, 150, true],
-  [20, 400, 58, 100, false], [96, 400, 52, 100, true], [166, 400, 48, 100, false], [232, 400, 46, 100, false],
+  [24, 380, 86, 150, 'free'], [118, 380, 86, 150, 'taken'], [212, 380, 86, 150, 'taken'], [306, 380, 80, 150, 'acc'],
+  [24, 548, 86, 150, 'taken'], [118, 548, 86, 150, 'free'], [212, 548, 86, 150, 'taken'], [306, 548, 80, 150, 'taken'],
 ];
-const CAM_Y0 = 330;
-const CAM_Y1 = 700;
+const COLOR = { free: '#34D27B', taken: '#F0524A', acc: '#4C93FF' };
+const CAM_Y0 = 360;
+const CAM_Y1 = 710;
 
-/** Chapter 4: a scan line sweeps the live camera feed and labels each bay. */
 export default function SeeScreen({ u }) {
   const sy = CAM_Y0 + (CAM_Y1 - CAM_Y0) * u;
   const done = u >= 1;
   const seen = SLOTS.map(([, y, , h]) => y + h <= sy + 60 || done);
-  const freeCount = SLOTS.filter((s, i) => seen[i] && s[4]).length;
+  const free = SLOTS.filter((s, i) => seen[i] && s[4] !== 'taken').length;
+  const taken = SLOTS.filter((s, i) => seen[i] && s[4] === 'taken').length;
 
   return (
     <>
-      <svg width="390" height="844" viewBox="0 0 390 844">
+      <div className="lvhead">
+        <span className="bk">‹</span>
+        <div><b>North Lot</b><small>Level 2</small></div>
+      </div>
+      <svg className="feed" width="390" height="440" viewBox="0 300 390 440">
         <defs>
           <linearGradient id="cam" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#1D2027" />
-            <stop offset="1" stopColor="#0E1013" />
+            <stop offset="0" stopColor="#2A2D33" />
+            <stop offset="1" stopColor="#1A1C20" />
           </linearGradient>
         </defs>
-        <rect width="390" height="844" fill="url(#cam)" />
-        <g stroke="#2A2E36" strokeWidth="2" fill="none">
-          <path d="M0 330 L390 330" />
-          <path d="M10 844 L150 330" />
-          <path d="M110 844 L172 330" />
-          <path d="M210 844 L218 330" />
-          <path d="M310 844 L262 330" />
-          <path d="M410 844 L286 330" />
-          <path d="M-60 844 L100 330" />
+        <rect y="300" width="390" height="440" fill="url(#cam)" />
+        <g stroke="#3A3E46" strokeWidth="2">
+          <path d="M0 539 H390" />
+          {[20, 114, 208, 302, 390].map((x) => <path key={x} d={`M${x} 372 V706`} />)}
+        </g>
+        <g style={{ color: '#8A8F99' }}>
+          {SLOTS.map(([x, y, w, h, s], i) => s === 'taken' && (
+            <use key={i} href="#tc" width="52" height="104" x={x + w / 2 - 26} y={y + h / 2 - 52} />
+          ))}
         </g>
         <g>
-          {SLOTS.map(([x, y, w, h, free], i) => {
-            const c = free ? '#34D27B' : '#7D8391';
-            const op = seen[i] ? 1 : 0;
-            return (
-              <g key={i}>
-                <rect x={x} y={y} width={w} height={h} rx="8" fill={free ? 'rgba(52,210,123,.14)' : 'rgba(125,131,145,.12)'} stroke={c} strokeWidth="2" opacity={op} />
-                <text x={x + w / 2} y={y + h / 2 + 5} textAnchor="middle" fontSize={h > 120 ? 15 : 12} fill={c} style={{ fontFamily: 'var(--body)' }} fontWeight="700" opacity={op}>
-                  {free ? 'Free' : 'Taken'}
-                </text>
-              </g>
-            );
-          })}
+          {SLOTS.map(([x, y, w, h, s], i) => (
+            <rect key={i} x={x + 3} y={y + 3} width={w - 6} height={h - 6} rx="4" fill="none" stroke={COLOR[s]} strokeWidth="3" opacity={seen[i] ? 1 : 0} />
+          ))}
         </g>
-        <rect x="0" y={sy} width="390" height="2" fill="#34D27B" opacity={done ? 0 : 0.7} />
+        <rect x="0" y={sy} width="390" height="2" fill="#34D27B" opacity={done ? 0 : 0.6} />
       </svg>
-      <div className="chip cam camlive"><span className="dot sm" />Live · Level 2</div>
-      <div className="chip cam camtxt"><span>{u >= 0.98 ? `${freeCount} free bays on this level` : 'Scanning bays…'}</span></div>
+      <div className="lvpill"><span className="dot sm" />LIVE</div>
+      <div className="tiles">
+        <div className="t g"><small>Free</small><b>{free}</b><em>incl. {seen[3] ? 1 : 0} accessible</em></div>
+        <div className="t"><small>Occupied</small><b>{taken}</b></div>
+        <div className="t"><small>Total</small><b>{SLOTS.length}</b></div>
+      </div>
+      <div className="gobtn on">Navigate here</div>
     </>
   );
 }

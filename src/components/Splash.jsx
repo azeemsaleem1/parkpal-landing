@@ -15,7 +15,6 @@ function shouldShow() {
   return mobile && !reduce && !seen;
 }
 
-/** Fade-up text used for the wordmark and tagline. */
 function RiseText({ begin, children, ...props }) {
   return (
     <text textAnchor="middle" fontSize="15" opacity="0" style={{ fontFamily: 'var(--body)' }} {...props}>
@@ -26,10 +25,6 @@ function RiseText({ begin, children, ...props }) {
   );
 }
 
-/**
- * One half of the curtain. Both halves draw the full intro (logo halves meeting, seam flash,
- * wordmark, tagline); each is clipped to its side, then slides off-screen to reveal the page.
- */
 function Curtain({ clip, exitTo }) {
   return (
     <g clipPath={`url(#${clip})`}>
@@ -55,10 +50,6 @@ function Curtain({ clip, exitTo }) {
   );
 }
 
-/**
- * Mobile-only intro: shown once per browser session, tap to skip.
- * Calls `onReady` as the curtain opens (or immediately when the splash is skipped).
- */
 export default function Splash({ onReady }) {
   const [show, setShow] = useState(shouldShow);
   const svgRef = useRef(null);

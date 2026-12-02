@@ -15,7 +15,6 @@ export default function Hero() {
     []
   );
 
-  // Nudge the counter up briefly whenever it changes.
   useEffect(() => {
     if (free === null) return;
     setBump(true);
@@ -51,7 +50,7 @@ export default function Hero() {
 
       <div className="hud fade" style={{ '--i': 3 }} aria-live="off">
         <div className={`hud-n${bump ? ' bump' : ''}`}>{free ?? ''}</div>
-        <div className="hud-l"><b>spots open</b>in this lot, right now</div>
+        <div className="hud-l"><b>spots open</b>example lot, simulated</div>
       </div>
     </section>
   );

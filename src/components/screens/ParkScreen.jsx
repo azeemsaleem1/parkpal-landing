@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { usePathPlacement } from '../../hooks/usePathPlacement.js';
 
-/** Chapter 5: the car pulls into the bay, then the "Parked" card appears. */
 export default function ParkScreen({ u }) {
   const pathRef = useRef(null);
   const carTransform = usePathPlacement(pathRef, Math.min(1, u / 0.8));
@@ -29,13 +28,13 @@ export default function ParkScreen({ u }) {
         <div className="row">
           <div className="badge">P</div>
           <div>
-            <b>Parked in Bay 12</b>
-            <span className="sub">Grand Ave Garage · Level 2</span>
+            <b>You have arrived</b>
+            <span className="sub">North Lot · Level 2</span>
           </div>
         </div>
-        <div className="foot">Saved to your vehicle · Honda Civic</div>
+        <div className="foot">Spots are live, never held. Park in any open bay.</div>
       </div>
-      <div className="chip entering">Entering Grand Ave Garage</div>
+      <div className="chip entering">Entering North Lot</div>
     </>
   );
 }

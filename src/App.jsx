@@ -6,12 +6,13 @@ import Hero from './components/Hero.jsx';
 import Sign from './components/Sign.jsx';
 import Story from './components/Story.jsx';
 import Manifesto from './components/Manifesto.jsx';
+import Owners from './components/Owners.jsx';
 import Finale from './components/Finale.jsx';
+import LegalPages from './components/LegalPages.jsx';
 import { useReveal } from './hooks/useReveal.js';
 
 export default function App() {
   useReveal();
-  // Starts the hero headline animation; the splash calls this as it opens (or right away if skipped).
   const markReady = useCallback(() => document.body.classList.add('ready'), []);
 
   return (
@@ -24,8 +25,10 @@ export default function App() {
         <Sign />
         <Story />
         <Manifesto />
+        <Owners />
         <Finale />
       </main>
+      <LegalPages />
     </>
   );
 }
