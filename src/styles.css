@@ -135,6 +135,12 @@ body.lock { overflow: hidden }
 .arrow:disabled { opacity: .15; pointer-events: none }
 .hint { position: absolute; left: 0; right: 0; bottom: clamp(74px, 12vh, 100px); text-align: center; font-size: 11px; letter-spacing: .26em; color: var(--muted); text-transform: uppercase; pointer-events: none; transition: opacity .4s; z-index: 4 }
 .hint.off { opacity: 0 }
+.hint-pill { display: inline-flex; align-items: center; gap: 8px }
+.hint-pill i { font-style: normal; display: inline-block; animation: nudge 1.4s ease-in-out infinite }
+@keyframes nudge { 0%, 100% { transform: none } 50% { transform: translateX(6px) } }
+/* one-time "there's more" peek on phones */
+.track.peek .slide { animation: peek 1.1s cubic-bezier(.45, 0, .2, 1) }
+@keyframes peek { 0%, 100% { transform: none } 40%, 60% { transform: translateX(-72px) } }
 .rail { position: absolute; left: 50%; bottom: clamp(14px, 3vh, 30px); transform: translateX(-50%); z-index: 5; display: flex; gap: clamp(8px, 1.4vw, 20px); width: min(980px, calc(100% - 40px)) }
 .rail button { flex: 1; background: none; border: 0; padding: 14px 0 0; cursor: pointer; text-align: left; color: #7c7f88; position: relative }
 .rail .b { display: block; height: 3px; background: #23262c; border-radius: 2px; overflow: hidden; position: relative }
@@ -244,11 +250,17 @@ body.lock { overflow: hidden }
   .copy h2 { font-size: calc(var(--hs) * clamp(30px, min(9.2vw, 5vh), 60px)) }
   .copy p { font-size: calc(15px * var(--bs)); margin-top: 8px }
   .bgnum { font-size: calc(var(--hs) * 92vw); top: 36% }
-  .arrow { display: none }
+  /* small arrows either side of the step bars */
+  .arrow { top: auto; bottom: 10px; margin-top: 0; width: 42px; height: 42px; font-size: 18px }
+  .arrow.prev { left: 12px }
+  .arrow.next { right: 12px }
   .rail .lbl { display: none }
   .rail button { padding-top: 10px }
-  .hint { bottom: 60px }
-  .rail { bottom: 20px }
+  .rail { bottom: 20px; width: calc(100% - 136px) }
+  .hint { bottom: 64px }
+  .hint-pill { padding: 8px 16px; border: 1px solid #2c3036; border-radius: 99px; background: rgba(19, 20, 24, .85); backdrop-filter: blur(8px); color: var(--text); letter-spacing: .2em }
+  .hint-pill i { color: var(--green) }
+  .phone-wrap { cursor: pointer; -webkit-tap-highlight-color: transparent }
   .lane .c { width: 28px; margin-top: -28px }
   .legal { flex-direction: column; gap: 4px; align-items: center; text-align: center }
   .wordmark { padding-bottom: max(32px, calc(env(safe-area-inset-bottom) + 16px)) }
@@ -262,6 +274,6 @@ body.lock { overflow: hidden }
   html { scroll-behavior: auto }
   .ln > span, .fade { transform: none; opacity: 1; animation: none !important }
   .rv { opacity: 1; transform: none }
-  #scanbar, .kick i, .live i { animation: none }
+  #scanbar, .kick i, .live i, .hint-pill i, .track.peek .slide { animation: none }
   #splash { display: none !important }
 }
