@@ -36,7 +36,7 @@ export default function GoScreen({ u }) {
         />
         <g transform="translate(296 306)">
           <circle r="20" fill="#0B7A43" />
-          <text y="7" textAnchor="middle" fontSize="20" fontWeight="700" fill="#fff" fontFamily="Nunito">P</text>
+          <text y="7" textAnchor="middle" fontSize="20" fontWeight="700" fill="#fff" style={{ fontFamily: 'var(--body)' }}>P</text>
         </g>
         <g transform={carTransform} style={{ color: '#111' }}>
           <use href="#car" width="26" height="52" x="-13" y="-26" />

@@ -1,51 +1,58 @@
-function SlideIn({ from, clip }) {
-  return (
-    <g clipPath={`url(#${clip})`}>
-      <g>
-        <use href="#pp" />
-        <animateTransform
-          attributeName="transform"
-          type="translate"
-          from={`${from} 0`}
-          to="0 0"
-          begin="0.15s"
-          dur="1.4s"
-          fill="freeze"
-          calcMode="spline"
-          keyTimes="0;1"
-          keySplines=".12 .75 .25 1"
-        />
-      </g>
-    </g>
-  );
-}
+import { useEffect, useRef, useState } from 'react';
+import { createLiveLot } from '../lib/liveLot.js';
+
+const LINES = [<>Find a spot</>, <em>before</em>, <>you arrive.</>];
 
 export default function Hero() {
+  const heroRef = useRef(null);
+  const lotRef = useRef(null);
+  const svgRef = useRef(null);
+  const [free, setFree] = useState(null);
+  const [bump, setBump] = useState(false);
+
+  useEffect(
+    () => createLiveLot({ hero: heroRef.current, lot: lotRef.current, svg: svgRef.current, onCount: setFree }),
+    []
+  );
+
+  // Nudge the counter up briefly whenever it changes.
+  useEffect(() => {
+    if (free === null) return;
+    setBump(true);
+    const t = setTimeout(() => setBump(false), 300);
+    return () => clearTimeout(t);
+  }, [free]);
+
   return (
-    <section className="hero" aria-labelledby="h1">
-      <div>
-        <h1 id="h1">Find a spot <em>before</em> you arrive.</h1>
-        <p>
-          ParkPal shows you open parking nearby, takes you straight to it, and lets you check the bay on a
-          live camera before you pull in.
-        </p>
-        <div className="cta">
-          <a className="btn" href="#get">Get the app</a>
-          <a className="btn ghost" href="#story">Watch the drive</a>
+    <section className="hero" id="hero" ref={heroRef} aria-labelledby="h1">
+      <div className="stage" aria-hidden="true">
+        <div className="lot" ref={lotRef}><svg ref={svgRef} viewBox="0 0 3200 1500" /></div>
+      </div>
+      <div className="shade" />
+
+      <div className="hero-in">
+        <div className="kick eyebrow fade"><i />Live parking availability</div>
+        <h1 id="h1">
+          {LINES.map((line, i) => (
+            <span key={i} className="ln" style={{ '--i': i }}><span>{line}</span></span>
+          ))}
+        </h1>
+        <div className="hero-bot">
+          <p className="fade" style={{ '--i': 1 }}>
+            ParkPal shows you open parking nearby, takes you straight to it, and lets you check the bay on a
+            live camera before you pull in.
+          </p>
+          <div className="cta fade" style={{ '--i': 2 }}>
+            <a className="btn" href="#get">Get the app</a>
+            <a className="btn ghost" href="#sign">See it live</a>
+          </div>
         </div>
       </div>
 
-      <div className="mark" role="img" aria-label="ParkPal logo">
-        <svg viewBox="0 0 344 240" fill="#fff">
-          <SlideIn from={-270} clip="hl" />
-          <SlideIn from={270} clip="hr" />
-          <rect x="170" y="0" width="4" height="240" fill="#34D27B" opacity="0">
-            <animate attributeName="opacity" values="0;1;0" keyTimes="0;.25;1" begin="1.5s" dur=".8s" fill="freeze" />
-          </rect>
-        </svg>
+      <div className="hud fade" style={{ '--i': 3 }} aria-live="off">
+        <div className={`hud-n${bump ? ' bump' : ''}`}>{free ?? ''}</div>
+        <div className="hud-l"><b>spots open</b>in this lot, right now</div>
       </div>
-
-      <a className="scroll" href="#story">Scroll to drive ↓</a>
     </section>
   );
 }

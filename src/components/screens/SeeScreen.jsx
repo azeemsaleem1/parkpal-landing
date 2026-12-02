@@ -39,7 +39,7 @@ export default function SeeScreen({ u }) {
             return (
               <g key={i}>
                 <rect x={x} y={y} width={w} height={h} rx="8" fill={free ? 'rgba(52,210,123,.14)' : 'rgba(125,131,145,.12)'} stroke={c} strokeWidth="2" opacity={op} />
-                <text x={x + w / 2} y={y + h / 2 + 5} textAnchor="middle" fontSize={h > 120 ? 15 : 12} fill={c} fontFamily="Nunito" fontWeight="700" opacity={op}>
+                <text x={x + w / 2} y={y + h / 2 + 5} textAnchor="middle" fontSize={h > 120 ? 15 : 12} fill={c} style={{ fontFamily: 'var(--body)' }} fontWeight="700" opacity={op}>
                   {free ? 'Free' : 'Taken'}
                 </text>
               </g>
@@ -48,7 +48,7 @@ export default function SeeScreen({ u }) {
         </g>
         <rect x="0" y={sy} width="390" height="2" fill="#34D27B" opacity={done ? 0 : 0.7} />
       </svg>
-      <div className="chip cam live"><span className="dot sm" />Live · Level 2</div>
+      <div className="chip cam camlive"><span className="dot sm" />Live · Level 2</div>
       <div className="chip cam camtxt"><span>{u >= 0.98 ? `${freeCount} free bays on this level` : 'Scanning bays…'}</span></div>
     </>
   );

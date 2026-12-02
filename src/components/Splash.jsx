@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 const STORAGE_KEY = 'pp-splash';
 const DURATION_MS = 4000;
+const READY_MS = 3300; // the curtain starts opening at 3.2s
 const EASE_OUT = { calcMode: 'spline', keyTimes: '0;1', keySplines: '.4 0 .2 1', fill: 'freeze' };
 const EASE_SNAP = { calcMode: 'spline', keyTimes: '0;1', keySplines: '.12 .75 .25 1', fill: 'freeze' };
 
@@ -54,8 +55,11 @@ function Curtain({ clip, exitTo }) {
   );
 }
 
-/** Mobile-only intro: shown once per browser session, tap to skip. */
-export default function Splash() {
+/**
+ * Mobile-only intro: shown once per browser session, tap to skip.
+ * Calls `onReady` as the curtain opens (or immediately when the splash is skipped).
+ */
+export default function Splash({ onReady }) {
   const [show, setShow] = useState(shouldShow);
   const svgRef = useRef(null);
 
@@ -65,15 +69,17 @@ export default function Splash() {
   }, [show]);
 
   useEffect(() => {
-    if (!show) return;
+    if (!show) { onReady(); return; }
     try { sessionStorage.setItem(STORAGE_KEY, '1'); } catch { /* storage blocked */ }
     document.body.classList.add('lock');
+    const ready = setTimeout(onReady, READY_MS);
     const t = setTimeout(() => setShow(false), DURATION_MS);
     return () => {
+      clearTimeout(ready);
       clearTimeout(t);
       document.body.classList.remove('lock');
     };
-  }, [show]);
+  }, [show, onReady]);
 
   if (!show) return null;
 

@@ -20,7 +20,7 @@ export default function FindScreen({ u }) {
           {PINS.map(([x, y], k) => (
             <g key={k} transform={`translate(${x} ${y})`}>
               <circle r="19" className="pc" fill={lit[k] ? '#0B7A43' : '#B9BBC2'} />
-              <text y="6" textAnchor="middle" fontSize="17" fontWeight="700" fill="#fff" fontFamily="Nunito">P</text>
+              <text y="6" textAnchor="middle" fontSize="17" fontWeight="700" fill="#fff" style={{ fontFamily: 'var(--body)' }}>P</text>
             </g>
           ))}
         </g>
