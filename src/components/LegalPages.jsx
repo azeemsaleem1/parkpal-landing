@@ -8,7 +8,7 @@ const PAGES = {
     title: 'Privacy policy',
     lead: 'ParkPal shows live parking availability. We collect as little as we can, and we never sell your data.',
     sections: [
-      ['Camera footage', 'At participating lots, a camera mounted overhead looks down at the parking bays so ParkPal can tell which spaces are open. Footage is processed live. It is never recorded or stored, and never sold. The live view in the app shows what the camera sees at that moment.'],
+      ['Camera footage', 'At participating lots, cameras mounted overhead look down at the parking bays so ParkPal can tell which spaces are open. Footage is processed live. It is never recorded or stored, and never sold. The live view in the app shows what the cameras see at that moment.'],
       ['Your account', 'To create an account we ask for your name, email address, phone number and a password. We use your email to send a one-time code that confirms it is yours, and to help you reset your password. We never store your password in readable form. We also keep your device type and a notification token so the app can work on your phone.'],
       ['Your location', 'If you allow it, the app uses your device location to show nearby lots and their distance. We save only your most recent location with your account, not a history of where you have been. You can turn location access off at any time in your device settings.'],
       ['Directions', 'When you tap Start, the app opens Apple Maps or Google Maps with the lot as the destination. Those apps have their own privacy policies.'],
@@ -23,7 +23,7 @@ const PAGES = {
     lead: 'ParkPal shows live parking availability at participating lots. Please read these short terms before you use it.',
     sections: [
       ['Availability, not a reservation', 'ParkPal does not hold, reserve or guarantee a spot. A space shown as open can fill before you arrive. Use ParkPal as you arrive.'],
-      ['Accuracy', 'Counts come from an overhead camera and can be wrong or delayed. Information is provided as is, with no promise that it is complete or current.'],
+      ['Accuracy', 'Counts come from overhead cameras and can be wrong or delayed. Information is provided as is, with no promise that it is complete or current.'],
       ['Using it safely and legally', 'Follow the posted rules at each lot, including signs, time limits and payment. Do not use the app while driving.'],
       ['Example screens', 'Screens, lot names and numbers on the ParkPal website are examples. They are not live data and do not describe coverage at any real location.'],
       ['Changes', 'We may update these terms. Using ParkPal after a change means you accept the updated terms.'],

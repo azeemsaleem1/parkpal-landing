@@ -1,8 +1,8 @@
 import { MAIL } from '../data/site.js';
 
 const STEPS = [
-  ['One overhead camera', 'Mounted on a pole above the lot, looking down at the bays. No construction.'],
-  ['A live count', 'ParkPal works out which bays are open and keeps the number current, second by second.'],
+  ['Overhead cameras', 'Mounted on poles above the lot, as many as it takes to cover every bay. No construction.'],
+  ['A live count', 'ParkPal combines every camera into one count of open bays and keeps it current, second by second.'],
   ['A sign and the app', 'Drivers see the count on a sign at the entrance and in the app before they arrive.'],
   ['A 30-day pilot', 'Run it on your lot for 30 days, then decide whether to keep it.'],
 ];
@@ -16,16 +16,16 @@ export default function Owners() {
       <div className="own-head">
         <div>
           <div className="kick rv"><i />For businesses with parking</div>
-          <h2 className="rv" id="oh"><span>One camera.</span> <em>Live counts.</em> <span>No construction.</span></h2>
+          <h2 className="rv" id="oh"><span>Overhead cameras.</span> <em>Live counts.</em> <span>No construction.</span></h2>
         </div>
         <p className="rv">
           Theaters, arenas, car dealerships, offices, hotels, hospitals, campuses: anywhere drivers struggle to
-          find a space. ParkPal turns one overhead camera into a live count of open spaces, shown on a sign at
-          the entrance and in the app before drivers arrive.
+          find a space. ParkPal turns overhead cameras covering the whole lot into one live count of open spaces, shown
+          on a sign at the entrance and in the app before drivers arrive.
         </p>
       </div>
 
-      <div className="own-flow rv" role="img" aria-label="An overhead camera counts open bays, then shows the number on a sign and in the app. Example only.">
+      <div className="own-flow rv" role="img" aria-label="Overhead cameras count open bays across the lot, then shows the number on a sign and in the app. Example only.">
         <svg viewBox="0 0 1000 340" aria-hidden="true">
           <defs>
             <linearGradient id="ocone" x1="0" y1="0" x2="0" y2="1">
@@ -33,7 +33,8 @@ export default function Owners() {
               <stop offset="1" stopColor="#34D27B" stopOpacity=".03" />
             </linearGradient>
           </defs>
-          <polygon className="cone" points="190,60 4,330 376,330" fill="url(#ocone)" />
+          <polygon className="cone" points="105,60 4,330 206,330" fill="url(#ocone)" />
+          <polygon className="cone" points="285,60 186,330 376,330" fill="url(#ocone)" />
           <g transform="translate(20,98)">
             {BAYS.map(([c, r, taken]) => (
               <g key={`${c}${r}`}>
@@ -46,7 +47,12 @@ export default function Owners() {
               </g>
             ))}
           </g>
-          <g transform="translate(190,30)">
+          <g transform="translate(105,30)">
+            <path d="M0 0 V22" stroke="#3a3f47" strokeWidth="3" />
+            <rect x="-26" y="14" width="52" height="24" rx="7" fill="#1c1f24" stroke="#3a3f47" />
+            <circle cx="0" cy="26" r="7" fill="#34D27B" />
+          </g>
+          <g transform="translate(285,30)">
             <path d="M0 0 V22" stroke="#3a3f47" strokeWidth="3" />
             <rect x="-26" y="14" width="52" height="24" rx="7" fill="#1c1f24" stroke="#3a3f47" />
             <circle cx="0" cy="26" r="7" fill="#34D27B" />
@@ -79,7 +85,7 @@ export default function Owners() {
       </ol>
       <p className="own-priv rv">
         <b>Privacy by design.</b>
-        <span>The camera looks down at the bays. Footage is processed live, never recorded or stored, and never sold.</span>
+        <span>The cameras look down at the bays. Footage is processed live, never recorded or stored, and never sold.</span>
         <a href="#privacy">Read the privacy policy</a>
       </p>
       <div className="own-cta rv">

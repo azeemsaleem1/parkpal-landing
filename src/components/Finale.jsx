@@ -28,7 +28,7 @@ export default function Finale() {
           </nav>
           <nav aria-label="Businesses">
             <h4>Businesses</h4>
-            <a href="#business">One camera, live counts</a>
+            <a href="#business">Cameras and live counts</a>
             <a href={MAIL.pilot}>Start a 30-day pilot</a>
           </nav>
           <nav aria-label="Company">

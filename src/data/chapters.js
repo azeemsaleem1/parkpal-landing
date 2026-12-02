@@ -20,7 +20,7 @@ export const CHAPTERS = [
   {
     label: 'Check',
     title: 'Check it live before you pull in.',
-    body: 'Tap Live view to see the lot on its camera. Open bays show green, taken ones red.',
+    body: 'Tap Live view to see the lot on its cameras. Open bays show green, taken ones red.',
     duration: 2600,
   },
   {
