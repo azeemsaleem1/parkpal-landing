@@ -23,6 +23,11 @@ const isMobile = () => window.matchMedia('(max-width: 860px)').matches;
 const AUTO_ADVANCE_MS = 1500;
 const PEEK_DELAY_MS = 700;
 const PEEK_MS = 1100;
+const FLICK_PX_S = 350; // release speed that counts as a flick
+/** Apple's momentum projection: how far a throw at `v` px/s carries before it stops. */
+const project = (v, rate = 0.998) => ((v / 1000) * rate) / (1 - rate);
+/** Progressive resistance past an edge: the further you pull, the less it follows. */
+const rubberband = (over, dim, c = 0.55) => (over * dim * c) / (dim + c * over);
 
 export default function Story() {
   const { ph, scale } = usePhoneSize();
@@ -120,20 +125,43 @@ export default function Story() {
       if (e.key === 'ArrowRight') { e.preventDefault(); markUser(); go(curRef.current + 1); }
       else if (e.key === 'ArrowLeft') { e.preventDefault(); markUser(); go(curRef.current - 1); }
     };
+    // Mouse drag (touch uses native scrolling): track 1:1 from the grab point, stretch with
+    // resistance past either end, and on release land where the throw is heading.
     const onDown = (e) => {
       markUser();
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
-      drag = { x: e.clientX, l: track.scrollLeft };
+      track.style.transition = '';
+      track.style.transform = '';
+      drag = { x: e.clientX, l: track.scrollLeft, samples: [[e.clientX, performance.now()]] };
       track.classList.add('drag');
     };
-    const onMove = (e) => { if (drag) track.scrollLeft = drag.l - (e.clientX - drag.x); };
+    const onMove = (e) => {
+      if (!drag) return;
+      const max = track.scrollWidth - track.clientWidth;
+      const raw = drag.l - (e.clientX - drag.x);
+      const over = raw < 0 ? raw : raw > max ? raw - max : 0;
+      track.scrollLeft = Math.max(0, Math.min(max, raw));
+      track.style.transform = over ? `translateX(${-Math.sign(over) * rubberband(Math.abs(over), track.clientWidth)}px)` : '';
+      drag.samples.push([e.clientX, performance.now()]);
+      if (drag.samples.length > 6) drag.samples.shift();
+    };
     const onUp = () => {
       if (!drag) return;
-      const d = track.scrollLeft - drag.l;
-      let i = curRef.current;
-      if (Math.abs(d) > 50) i += d > 0 ? 1 : -1;
+      const w = track.clientWidth;
+      // Release velocity of the content, px/s (positive = moving toward later slides).
+      const [x0, t0] = drag.samples[0], [x1, t1] = drag.samples[drag.samples.length - 1];
+      const v = t1 - t0 > 0 && performance.now() - t1 < 100 ? -((x1 - x0) / (t1 - t0)) * 1000 : 0;
+      const projected = track.scrollLeft + project(v);
+      const cur = curRef.current;
+      // A deliberate flick pages in its direction; otherwise land on the slide nearest the projected stop.
+      const target = Math.abs(v) > FLICK_PX_S ? cur + Math.sign(v) : Math.round(projected / w);
+      const i = Math.max(cur - 1, Math.min(cur + 1, target));
       drag = null;
       track.classList.remove('drag');
+      if (track.style.transform) {
+        track.style.transition = 'transform .45s cubic-bezier(.2, .8, .2, 1)';
+        track.style.transform = '';
+      }
       go(i);
     };
     track.addEventListener('scroll', onScroll, { passive: true });
@@ -193,7 +221,7 @@ export default function Story() {
   return (
     <section id="story" ref={storyRef} aria-label="How ParkPal works" aria-roledescription="carousel" style={{ '--ph': `${ph}px` }}>
       <div className="world" ref={worldRef} aria-hidden="true" />
-      <div className={`track${peek ? ' peek' : ''}`} ref={trackRef} tabIndex={0}>
+      <div className={`track${peek ? ' peeking' : ''}`} ref={trackRef} tabIndex={0}>
         {CHAPTERS.map((c, i) => {
           const { Comp, dark } = SCREENS[i];
           return (

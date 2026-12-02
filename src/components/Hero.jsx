@@ -42,7 +42,7 @@ export default function Hero() {
             live camera before you pull in.
           </p>
           <div className="cta fade" style={{ '--i': 2 }}>
-            <a className="btn" href="#get">Get the app</a>
+            <a className="btn" href="#get">Get early access</a>
             <a className="btn ghost" href="#sign">See it live</a>
           </div>
         </div>

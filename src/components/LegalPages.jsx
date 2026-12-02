@@ -38,6 +38,7 @@ const currentPage = () => {
 
 export default function LegalPages() {
   const [open, setOpen] = useState(currentPage);
+  const [leaving, setLeaving] = useState(false);
   const panelRef = useRef(null);
   const lastFocus = useRef(null);
 
@@ -58,16 +59,31 @@ export default function LegalPages() {
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
 
-  const close = () => {
+  const finish = () => {
     history.replaceState(null, '', window.location.pathname + window.location.search);
+    setLeaving(false);
     setOpen(null);
     lastFocus.current?.focus?.();
+  };
+
+  // Leave the way it came in: play the entrance in reverse, then remove the page.
+  const close = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
+    else setLeaving(true);
   };
 
   if (!open) return null;
   const page = PAGES[open];
   return (
-    <div className="lp open" ref={panelRef} role="dialog" aria-modal="true" aria-labelledby="lp-h" tabIndex={-1}>
+    <div
+      className={`lp open${leaving ? ' leaving' : ''}`}
+      ref={panelRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lp-h"
+      tabIndex={-1}
+      onAnimationEnd={(e) => { if (leaving && e.target === e.currentTarget) finish(); }}
+    >
       <div className="lp-bar"><b>PARKPAL</b><button className="lp-x" type="button" onClick={close}>Close</button></div>
       <div className="lp-in">
         <h2 id="lp-h">{page.title}</h2>
