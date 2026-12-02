@@ -20,7 +20,7 @@ export default function Nav() {
       <nav className="links" aria-label="Sections">
         <a href="#sign">Live sign</a>
         <a href="#story">How it works</a>
-        <a href="#owners">For lot owners</a>
+        <a href="#business">For businesses</a>
       </nav>
       <a className="btn" href="#get">Get the app</a>
     </header>

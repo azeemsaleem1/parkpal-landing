@@ -12,15 +12,16 @@ const BAYS = [[0, 0, 1], [1, 0, 0], [2, 0, 1], [3, 0, 0], [4, 0, 1], [0, 1, 0], 
 
 export default function Owners() {
   return (
-    <section className="owners" id="owners" aria-labelledby="oh">
+    <section className="owners" id="business" aria-labelledby="oh">
       <div className="own-head">
         <div>
-          <div className="kick rv"><i />For campuses and lot owners</div>
+          <div className="kick rv"><i />For businesses with parking</div>
           <h2 className="rv" id="oh"><span>One camera.</span> <em>Live counts.</em> <span>No construction.</span></h2>
         </div>
         <p className="rv">
-          ParkPal turns one overhead camera into a live count of open spaces. Drivers see it on a sign at the
-          entrance and in the app, before they arrive.
+          Theaters, arenas, car dealerships, offices, hotels, hospitals, campuses: anywhere drivers struggle to
+          find a space. ParkPal turns one overhead camera into a live count of open spaces, shown on a sign at
+          the entrance and in the app before drivers arrive.
         </p>
       </div>
 

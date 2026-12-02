@@ -24,11 +24,11 @@ export default function Finale() {
             <h4>Product</h4>
             <a href="#sign">Live sign</a>
             <a href="#story">How it works</a>
-            <a href="#owners">For lot owners</a>
+            <a href="#business">For businesses</a>
           </nav>
-          <nav aria-label="Lot owners">
-            <h4>Lot owners</h4>
-            <a href="#owners">One camera, live counts</a>
+          <nav aria-label="Businesses">
+            <h4>Businesses</h4>
+            <a href="#business">One camera, live counts</a>
             <a href={MAIL.pilot}>Start a 30-day pilot</a>
           </nav>
           <nav aria-label="Company">
