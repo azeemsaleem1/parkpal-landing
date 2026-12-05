@@ -304,6 +304,34 @@ body.lock { overflow: hidden }
 .tiles .t.g b { color: #0B7A43 }
 .tiles em { display: block; font-size: 11px; color: #5C5C57 }
 
+.why { position: relative; background: var(--ink); padding: clamp(90px, 15vh, 190px) clamp(20px, 5vw, 72px); border-top: 1px solid var(--line); overflow: hidden }
+.why::before { content: ""; position: absolute; left: -14%; bottom: -10%; width: 64vw; height: 64vw; background: radial-gradient(closest-side, rgba(52, 210, 123, .06), transparent); pointer-events: none }
+.why-head { position: relative; max-width: 1400px; margin: 0 auto }
+.why-head h2 { font-size: calc(var(--hs) * clamp(2.875rem, min(7.3vw, 14vh), 10.625rem)); line-height: .94; letter-spacing: var(--ls-h); margin-top: 18px }
+.why-head h2 span, .why-head h2 em { display: inline-block; white-space: nowrap }
+.why-head p { margin: clamp(22px, 4vh, 40px) 0 0; color: var(--muted); font-size: calc(clamp(1.0625rem, 1.5vw, 1.375rem) * var(--bs)); max-width: 34em }
+.why-stat { position: relative; max-width: 1400px; margin: clamp(36px, 6vh, 72px) auto 0; display: flex; align-items: center; gap: clamp(20px, 4vw, 56px); padding: clamp(22px, 3vw, 40px); border: 1px solid #1d2025; border-radius: clamp(20px, 2.6vw, 36px); background: linear-gradient(#0c0d0f, #08090a) }
+.why-num { font-family: var(--display); font-weight: var(--dw); font-size: calc(var(--hs) * clamp(5rem, 11vw, 10rem)); line-height: .8; letter-spacing: var(--ls-n); color: var(--green); text-shadow: 0 0 60px rgba(52, 210, 123, .3); white-space: nowrap }
+.why-num small { display: block; margin-top: 12px; font-family: var(--body); font-size: calc(0.75rem * var(--bs)); letter-spacing: .26em; text-transform: uppercase; color: var(--muted); text-shadow: none }
+.why-stat p { margin: 0; font-size: calc(clamp(1.0625rem, 1.6vw, 1.5rem) * var(--bs)); line-height: 1.45; max-width: 32em }
+.why-stat p b { color: var(--text); font-weight: 600 }
+.why-src { display: block; margin-top: 12px; font-size: calc(0.8125rem * var(--bs)); color: var(--muted) }
+.why-grid { position: relative; max-width: 1400px; margin: clamp(18px, 3vw, 30px) auto 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 1.6vw, 22px) }
+.why-card { background: #101114; border: 1px solid #1d2025; border-radius: 22px; padding: clamp(22px, 2.6vw, 38px) }
+.why-kick { font-size: calc(0.75rem * var(--bs)); letter-spacing: .26em; text-transform: uppercase; color: var(--green) }
+.why-card h3 { font-size: calc(var(--hs) * clamp(1.875rem, 3vw, 3rem)); line-height: 1; margin-top: 12px; letter-spacing: var(--ls-h) }
+.why-card ul { list-style: none; margin: clamp(18px, 2.4vw, 28px) 0 0; padding: 0; display: grid; gap: clamp(14px, 1.8vw, 20px) }
+.why-card li { display: flex; gap: 14px; align-items: flex-start }
+.why-card li svg { flex: none; width: 22px; height: 22px; margin-top: 3px; fill: none; stroke: var(--green); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round }
+.why-card li b { display: block; font-weight: 600; color: var(--text) }
+.why-card li span { display: block; margin-top: 2px; color: var(--muted); font-size: calc(1rem * var(--bs)) }
+.why-link { display: inline-block; margin-top: clamp(18px, 2.4vw, 26px); padding: 9px 0; color: var(--text); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #3a3f47 }
+@media (hover: hover) { .why-link:hover { text-decoration-color: var(--green) } }
+@media (max-width: 860px) {
+  .why-stat { flex-direction: column; align-items: flex-start }
+  .why-grid { grid-template-columns: 1fr }
+}
+
 .owners { position: relative; background: var(--ink); padding: clamp(90px, 15vh, 190px) clamp(20px, 5vw, 72px); border-top: 1px solid var(--line); overflow: hidden }
 .owners::before { content: ""; position: absolute; right: -12%; top: -8%; width: 70vw; height: 70vw; background: radial-gradient(closest-side, rgba(52, 210, 123, .07), transparent); pointer-events: none }
 .own-head { position: relative; max-width: 1400px; margin: 0 auto }

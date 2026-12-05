@@ -6,6 +6,7 @@ import Hero from './components/Hero.jsx';
 import Sign from './components/Sign.jsx';
 import Story from './components/Story.jsx';
 import Manifesto from './components/Manifesto.jsx';
+import Why from './components/Why.jsx';
 import Owners from './components/Owners.jsx';
 import Finale from './components/Finale.jsx';
 import LegalPages from './components/LegalPages.jsx';
@@ -22,6 +23,7 @@ export default function App() {
       <Nav />
       <main id="top">
         <Hero />
+        <Why />
         <Sign />
         <Story />
         <Manifesto />

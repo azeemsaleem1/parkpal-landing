@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 const LINKS = [
+  ['#why', 'Why it matters'],
   ['#sign', 'Live sign'],
   ['#story', 'How it works'],
   ['#business', 'For businesses'],
